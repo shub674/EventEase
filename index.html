@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventEase | Event Planning Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✦</span> EventEase</a>
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#events">Events</a>
+      <a href="#registrations">Registrations</a>
+    </nav>
+    <div class="user-area">
+      <span class="role-label">Viewing as</span>
+      <select id="roleSelect" aria-label="Select demo role">
+        <option>Admin</option><option>Organizer</option><option>Staff</option><option>Attendee</option>
+      </select>
+      <button class="avatar" title="Demo profile">Z</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome" id="dashboard">
+      <div>
+        <p class="eyebrow">EVENT MANAGEMENT MADE SIMPLE</p>
+        <h1>Plan better. <span>Celebrate more.</span></h1>
+        <p class="muted">Manage events, registrations and updates from one simple workspace.</p>
+      </div>
+      <button class="primary-btn" id="addEventBtn">＋ Create Event</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Event statistics">
+      <article class="stat-card"><div class="stat-top"><span>Total Events</span><span class="stat-icon purple">▦</span></div><strong id="totalEvents">0</strong><small>Events in your workspace</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Upcoming Events</span><span class="stat-icon blue">◷</span></div><strong id="upcomingEvents">0</strong><small>Scheduled for the future</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Registrations</span><span class="stat-icon green">♧</span></div><strong id="totalRegistrations">0</strong><small>Across all events</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pending Requests</span><span class="stat-icon orange">⌛</span></div><strong id="pendingRequests">0</strong><small>Waiting for approval</small></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel events-panel" id="events">
+        <div class="panel-heading">
+          <div><h2>Events</h2><p class="muted">Explore and manage all planned events.</p></div>
+          <button class="outline-btn" id="clearSearchBtn">Reset filters</button>
+        </div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search events by name or location...">
+          <select id="categoryFilter"><option value="">All categories</option><option>Technology</option><option>Education</option><option>Music</option><option>Sports</option><option>Community</option><option>Other</option></select>
+          <select id="statusFilter"><option value="">All statuses</option><option>Upcoming</option><option>Completed</option><option>Cancelled</option></select>
+        </div>
+        <div id="eventList" class="event-list"></div>
+        <p id="emptyState" class="empty-state" hidden>No events found. Create your first event!</p>
+      </div>
+
+      <aside class="panel side-panel">
+        <div class="panel-heading"><div><h2>Quick overview</h2><p class="muted">Your event activity</p></div></div>
+        <div class="overview-box"><div class="overview-title"><span>Registration activity</span><strong id="registrationRate">0%</strong></div><div class="progress"><span id="registrationProgress"></span></div><small class="muted">Registrations compared with total event capacity</small></div>
+        <div class="divider"></div>
+        <div class="panel-heading compact"><div><h2>Recent notifications</h2><p class="muted">Latest updates</p></div></div>
+        <div id="notificationList" class="notification-list"></div>
+      </aside>
+    </section>
+
+    <section class="panel registrations-panel" id="registrations">
+      <div class="panel-heading"><div><h2>Registration requests</h2><p class="muted">Review attendee requests and update their status.</p></div></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Attendee</th><th>Event</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="registrationRows"></tbody></table>
+      </div>
+      <p id="noRegistrations" class="empty-state" hidden>No registration requests yet.</p>
+    </section>
+    <footer>© 2026 EventEase · A simple event planning workspace</footer>
+  </main>
+
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">EVENT DETAILS</p><h2 id="dialogTitle">Create an event</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="eventId">
+      <label>Event name<input id="eventName" required maxlength="70" placeholder="e.g. Annual Tech Fest"></label>
+      <div class="form-row">
+        <label>Category<select id="eventCategory" required><option value="">Choose category</option><option>Technology</option><option>Education</option><option>Music</option><option>Sports</option><option>Community</option><option>Other</option></select></label>
+        <label>Date<input id="eventDate" type="date" required></label>
+      </div>
+      <label>Location<input id="eventLocation" required maxlength="90" placeholder="Event venue"></label>
+      <div class="form-row">
+        <label>Capacity<input id="eventCapacity" type="number" min="1" max="100000" value="100" required></label>
+        <label>Status<select id="eventStatus"><option>Upcoming</option><option>Completed</option><option>Cancelled</option></select></label>
+      </div>
+      <label>Description<textarea id="eventDescription" rows="3" maxlength="300" placeholder="Tell attendees what to expect..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="outline-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save Event</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="registerDialog">
+    <form id="registerForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">JOIN AN EVENT</p><h2>Register to attend</h2></div><button type="button" class="close-btn" id="closeRegister" aria-label="Close">×</button></div>
+      <input type="hidden" id="registerEventId">
+      <p id="registerEventName" class="muted"></p>
+      <label>Your name<input id="attendeeName" required maxlength="60" placeholder="Enter your name"></label>
+      <label>Email address<input id="attendeeEmail" type="email" required maxlength="100" placeholder="name@example.com"></label>
+      <div class="dialog-actions"><button type="button" class="outline-btn" id="cancelRegister">Cancel</button><button type="submit" class="primary-btn">Submit request</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
